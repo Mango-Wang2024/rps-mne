@@ -8,9 +8,9 @@ Steps (TODO), following step2a_decoding.m:
   1. Interpolate bad channels (epochs.interpolate_bads()).
   2. Attach behaviour metadata; for player 2, 'self' = player2_resp, 'other' = player1_resp.
   3. Drop the first trial of each block (468 trials remain).
-  4. Crop each phase with constants.PHASES, re-zero it to its screen onset, and
+  4. Crop each phase with settings.PHASES, re-zero it to its screen onset, and
      baseline -0.2..0 per phase.
-  5. Average into bins of constants.BIN_WIDTH_S (250 ms; 50 ms as a variant).
+  5. Average into bins of settings.BIN_WIDTH_S (250 ms; 50 ms as a variant).
 """
 
 import argparse
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rps import constants, paths  # noqa: E402,F401
+import settings  # noqa: E402,F401
 
 
 def main(run: str) -> None:

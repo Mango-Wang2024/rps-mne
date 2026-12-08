@@ -1,33 +1,60 @@
-# RPS decoding: reproduce Figure 2 of Moerel et al. (2025) with MNE
+# Decoding decisions in Rock-Paper-Scissors: reproduction with MNE
 
-Pair 01 only (2 players). Two runs through the same scripts:
-**Run A `authors`** copies the authors' settings, **Run B `ours`** adds our changes
-(see [docs/pipeline_table.md](docs/pipeline_table.md)).
+Reproduction of Figure 2 of Moerel et al. (2025), *Neural decoding of competitive
+decision-making in Rock-Paper-Scissors*, in Python with MNE and MNE-BIDS-Pipeline,
+using the publicly available pair 01 (two participants).
+
+The same scripts are run twice:
+
+- **Run A (`authors`)**: the authors' preprocessing and decoding settings.
+- **Run B (`ours`)**: modified preprocessing and validation choices (table below).
 
 ## Structure
 
 ```
+settings.py          paths and fixed study parameters
 configs/
-  mbp_authors.py    MNE-BIDS-Pipeline config, Run A
-  mbp_ours.py       MNE-BIDS-Pipeline config, Run B (changes marked CHANGED)
-rps/                shared code: paths.py (all file locations), constants.py (study facts)
-scripts/            the analysis, run in order
-  01_to_bids.py              split the BDF into 2 players, write BIDS
-  02a_bad_channels.py        mark bad channels
-  02b_run_pipeline.sh        MNE-BIDS-Pipeline: filter, notch, resample, ICA
-  02c_ica_review.py          check ICLabel decisions (Run B)
-  03_epochs.py               Decision/Response/Feedback epochs + time bins
-  04_decoding.py             LDA + pseudo-trials, 4 targets
-  05_stats.py                permutation test per player
-  06_plot_fig2.py            our Figure 2
-qc/                 one-subject checks for M3 (spectra, butterfly, ICA, match with authors)
-data/               not in git (BIDS + derivatives)
-results/            not in git (figures, decoding results)
+  authors.py         MNE-BIDS-Pipeline configuration, Run A
+  ours.py            MNE-BIDS-Pipeline configuration, Run B (changes marked CHANGED)
+scripts/
+  01_to_bids.py      split the hyperscanning recording into two players, write BIDS
+  02a_bad_channels.py  mark bad channels
+  02b_run_pipeline.sh  MNE-BIDS-Pipeline: reference, filtering, resampling, ICA, epochs
+  02c_ica_review.py  review ICLabel component decisions (Run B)
+  03_epochs.py       Decision / Response / Feedback epochs and time bins
+  04_decoding.py     LDA with pseudo-trials for the four decoding targets
+  05_stats.py        permutation test per participant
+  06_plot_fig2.py    decoding time courses (Figure 2)
+  qc_plots.py        quality checks: spectra, butterfly plots, ICA, comparison with authors
+data/                BIDS data and derivatives (not tracked)
+results/             decoding results and figures (not tracked)
 ```
 
-## Run order
+## Pipeline: authors vs. this reproduction
+
+| # | Step | Run A (authors) | Run B (ours) | Rationale |
+|---|---|---|---|---|
+| 1 | Data | pair 01, 2 participants | same | Only pair 01 is publicly available |
+| 2 | Bad channels | visual inspection, interpolated | LOF, threshold 1.5, interpolated | Reproducible, stated criterion |
+| 3 | Reference | average | same | |
+| 4 | High-pass | none | 0.1 Hz | Slow drift removal |
+| 5 | Line noise | none | 50 Hz notch | Line noise visible in raw data |
+| 6 | Downsampling | 256 Hz | same | |
+| 7 | Artefacts | none | ICA + ICLabel, non-brain components with p > 0.8 removed | No EOG channels recorded |
+| 8 | Epochs | Decision / Response / Feedback, −200–0 ms baseline per phase | same | |
+| 9 | Trials | no-response trials and first trial of each block removed | same | As in the authors' code |
+| 10 | Time bins | 250 ms | 250 ms; 50 ms as variant | Temporal resolution vs. noise |
+| 11 | Pseudo-trials | 20 per fold and class, 4 trials each | same | |
+| 12 | Classifier | LDA, λ = 0.01 | same | |
+| 13 | Cross-validation | 10-fold, random trials | 10-fold; leave-one-block-out as variant | Response mapping changes per block |
+| 14 | Statistics | Bayesian t-test across participants | permutation test per participant | Group inference not possible with n = 2 |
+
+## Usage
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
 python scripts/01_to_bids.py
 python scripts/02a_bad_channels.py --run authors
 bash   scripts/02b_run_pipeline.sh authors
@@ -36,22 +63,14 @@ python scripts/04_decoding.py --run authors
 python scripts/05_stats.py --run authors
 python scripts/06_plot_fig2.py --run authors
 ```
-Repeat from 02a with `--run ours` (plus 02c after 02b).
 
-## Who does what
+For Run B, repeat from step 02a with `--run ours` and run `02c_ica_review.py` after 02b.
 
-| Part | Scripts | Interface it produces |
-|---|---|---|
-| Data + preprocessing | 01, 02a-c, configs, qc_psd, qc_ica | pipeline epochs in `data/derivatives/` |
-| Epochs + decoding | 03, 04, qc_vs_authors | `phases-<run>/*_epo.fif`, accuracy arrays |
-| Stats + figures | 05, 06, qc_butterfly | figures in `results/` |
+The original OSF archive (DOI 10.17605/OSF.IO/YJXKN) is expected at
+`../yjxkn-osfstorage-archive`; set `RPS_RAW_ARCHIVE` to use another location.
 
-Decoding and stats work can start on the authors' preprocessed `.mat` files
-before our pipeline is ready.
+## Reference
 
-## Setup
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-```
+Moerel, D., Grootswagers, T., Chin, J. L. L., Ciardo, F., Nijhuis, P., Quek, G. L.,
+Smit, S., & Varlet, M. (2025). Neural decoding of competitive decision-making in
+Rock-Paper-Scissors. *bioRxiv*. https://doi.org/10.1101/2025.01.09.632285

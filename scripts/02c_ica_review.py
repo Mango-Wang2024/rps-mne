@@ -6,9 +6,9 @@ Output: results/ours/ica/ (topographies, list of rejected components)
 
 Steps (TODO):
   1. Load the ICA and the components table.
-  2. Plot topographies + time courses of the rejected components (M3 asks for this).
+  2. Plot topographies and time courses of the rejected components.
   3. If a label looks wrong, edit components.tsv by hand and re-run only the
-     apply-ICA step: mne_bids_pipeline --config configs/mbp_ours.py --steps preprocessing/_08a_apply_ica
+     apply-ICA step: mne_bids_pipeline --config configs/ours.py --steps preprocessing/_08a_apply_ica
 """
 
 import argparse
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rps import constants, paths  # noqa: E402,F401
+import settings  # noqa: E402,F401
 
 
 def main(run: str) -> None:

@@ -28,7 +28,7 @@ eeg_reference = "average"
 # ---- Filtering & resampling ---------------------------------------------------
 l_freq = 0.1  # CHANGED: remove slow drift
 h_freq = None
-notch_freq = 50.0  # CHANGED: line noise (prof's comment on the M2 data slide)
+notch_freq = 50.0  # CHANGED: line noise
 raw_resample_sfreq = 256.0
 
 # ---- Artefacts ----------------------------------------------------------------

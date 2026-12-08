@@ -4,5 +4,5 @@
 set -euo pipefail
 run="${1:?give 'authors' or 'ours'}"
 cd "$(dirname "$0")/.."
-mne_bids_pipeline --config "configs/mbp_${run}.py" --steps init,preprocessing
+mne_bids_pipeline --config "configs/${run}.py" --steps init,preprocessing
 # The pipeline also writes an HTML report per subject in the derivatives folder.

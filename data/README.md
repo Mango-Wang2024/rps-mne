@@ -1,4 +1,4 @@
-# data/ (not tracked by git)
+# data/ (not tracked)
 
 After running `scripts/01_to_bids.py`:
 

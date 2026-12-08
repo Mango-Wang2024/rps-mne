@@ -1,0 +1,73 @@
+"""Paths and fixed study parameters, shared by all scripts.
+
+Study values are taken from Moerel et al. (2025) and the authors' step2a_decoding.m.
+"""
+
+import os
+from pathlib import Path
+
+# ---- Paths --------------------------------------------------------------------
+REPO_ROOT = Path(__file__).resolve().parent
+
+# Original OSF archive (raw BDF, events.tsv, authors' .mat files).
+RAW_ARCHIVE = Path(
+    os.environ.get("RPS_RAW_ARCHIVE", REPO_ROOT.parent / "yjxkn-osfstorage-archive")
+)
+RAW_BDF = RAW_ARCHIVE / "example_data" / "sub-01" / "eeg" / "sub-01_task-RPS_eeg.bdf"
+RAW_EVENTS = RAW_ARCHIVE / "example_data" / "sub-01" / "eeg" / "sub-01_task-RPS_events.tsv"
+AUTHORS_DERIV = RAW_ARCHIVE / "example_data" / "derivatives"  # pair-01_player-*_*.mat
+
+DATA = REPO_ROOT / "data"
+BIDS_ROOT = DATA / "bids"
+DERIV = DATA / "derivatives"
+RESULTS = REPO_ROOT / "results"
+
+
+def pipeline_deriv(run: str) -> Path:
+    """Output folder of MNE-BIDS-Pipeline for run 'authors' or 'ours'."""
+    return DERIV / f"mne-bids-pipeline-{run}"
+
+
+def phases_deriv(run: str) -> Path:
+    """Phase-split, binned epochs (output of script 03)."""
+    return DERIV / f"phases-{run}"
+
+# ---- Study parameters ---------------------------------------------------------
+PAIR = "01"
+# BIDS subject label -> (player number, channel prefix in the hyperscanning BDF).
+# NOTE: RPS.py maps Player 1 to the "2-" prefix. Verify against the authors' .mat
+# files before trusting it (see scripts/qc_plots.py, plot "vs_authors").
+SUBJECTS = {
+    "0101": {"player": 1, "prefix": "2-"},
+    "0102": {"player": 2, "prefix": "1-"},
+}
+
+N_TRIALS = 480
+N_BLOCKS = 12
+TRIALS_PER_BLOCK = 40
+# Authors drop the first trial of each block (no valid "previous" trial): 468 remain.
+DROP_FIRST_TRIAL_OF_BLOCK = True
+
+SFREQ_TARGET = 256.0
+LINE_FREQ = 50.0
+
+# Phase windows relative to Decision-screen onset (s), exactly as in step2a_decoding.m.
+# Each phase is re-zeroed to its own screen onset and baselined on -0.2..0.
+PHASES = {
+    "decision": {"crop": (-0.2, 2.0), "onset": 0.0},
+    "response": {"crop": (1.8, 4.0), "onset": 2.0},
+    "feedback": {"crop": (3.8, 5.0), "onset": 4.0},
+}
+BASELINE = (-0.2, 0.0)
+BIN_WIDTH_S = 0.25  # Run B variant: 0.05
+
+# Response codes in events.tsv (from events.json): 0 = no response.
+RESPONSES = {1: "rock", 2: "paper", 3: "scissors"}
+# Outcome codes: 1 = draw, 2 = player 1 wins, 3 = player 2 wins.
+DECODING_TARGETS = ("self", "other", "self_prev", "other_prev")
+
+# Decoding settings (CoSMoMVPA in the original).
+N_FOLDS = 10
+PSEUDO_TRIAL_SIZE = 4
+PSEUDO_TRIALS_PER_FOLD_CLASS = 20
+LDA_REGULARISATION = 0.01
