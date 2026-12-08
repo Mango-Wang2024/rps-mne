@@ -1,0 +1,9 @@
+# Data and outputs stay local (too big for git)
+data/*
+!data/README.md
+results/*
+!results/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
