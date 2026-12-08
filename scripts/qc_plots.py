@@ -34,7 +34,53 @@ def plot_butterfly(run: str) -> None:
 
 
 def plot_ica(run: str) -> None:
-    raise NotImplementedError
+    """Grid of all ICA component maps, titled with ICLabel label and probability.
+
+    Components removed by the pipeline (status 'bad' in components.tsv) are titled in red.
+    """
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import mne
+    import pandas as pd
+    from mne_icalabel import label_components
+
+    deriv = settings.pipeline_deriv(run)
+    out = settings.RESULTS / run / "qc"
+    out.mkdir(parents=True, exist_ok=True)
+
+    for subject in settings.SUBJECTS:
+        folder = deriv / f"sub-{subject}" / "eeg"
+        ica_file = folder / f"sub-{subject}_proc-ica_ica.fif"
+        if not ica_file.exists():
+            sys.exit(f"No ICA found for sub-{subject}. Run: python scripts/02b_run_pipeline.py --run {run}")
+        ica = mne.preprocessing.read_ica(ica_file, verbose="error")
+        epochs = mne.read_epochs(folder / f"sub-{subject}_proc-icafit_epo.fif", verbose="error")
+        status = pd.read_csv(folder / f"sub-{subject}_proc-ica_components.tsv", sep="\t")["status"]
+
+        # ICLabel label + probability for every component (the table only lists removed ones).
+        labels = label_components(epochs, ica, method="iclabel")
+
+        picks = list(range(ica.n_components_))
+        fig = ica.plot_components(picks=picks, ncols=8, nrows="auto", show=False)
+        for idx, ax in zip(picks, fig.axes):
+            removed = status.iloc[idx] == "bad"
+            ax.set_title(
+                f"IC {idx}\n{labels['labels'][idx]} {labels['y_pred_proba'][idx]:.2f}",
+                fontsize=7,
+                color="tab:red" if removed else "black",
+            )
+        n_removed = int((status == "bad").sum())
+        fig.suptitle(
+            f"ICA components, sub-{subject} (red = removed, {n_removed} of {len(picks)})",
+            fontsize=11,
+        )
+        fig.set_size_inches(12, 13)
+        path = out / f"sub-{subject}_ica_components.png"
+        fig.savefig(path, dpi=120, bbox_inches="tight")
+        plt.close(fig)
+        print(f"Saved {path}")
 
 
 def plot_vs_authors(run: str) -> None:
