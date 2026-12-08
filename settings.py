@@ -9,10 +9,22 @@ from pathlib import Path
 # ---- Paths --------------------------------------------------------------------
 REPO_ROOT = Path(__file__).resolve().parent
 
-# Original OSF archive (raw BDF, events.tsv, authors' .mat files).
-RAW_ARCHIVE = Path(
-    os.environ.get("RPS_RAW_ARCHIVE", REPO_ROOT.parent / "yjxkn-osfstorage-archive")
-)
+
+def _find_raw_archive() -> Path:
+    """Original OSF archive (raw BDF, events.tsv, authors' .mat files).
+
+    Order: $RPS_RAW_ARCHIVE, then data/raw/ (from scripts/00_get_data.sh),
+    then ../yjxkn-osfstorage-archive (an existing local copy).
+    """
+    if "RPS_RAW_ARCHIVE" in os.environ:
+        return Path(os.environ["RPS_RAW_ARCHIVE"])
+    for candidate in (REPO_ROOT / "data" / "raw", REPO_ROOT.parent / "yjxkn-osfstorage-archive"):
+        if (candidate / "example_data").is_dir():
+            return candidate
+    return REPO_ROOT / "data" / "raw"
+
+
+RAW_ARCHIVE = _find_raw_archive()
 RAW_BDF = RAW_ARCHIVE / "example_data" / "sub-01" / "eeg" / "sub-01_task-RPS_eeg.bdf"
 RAW_EVENTS = RAW_ARCHIVE / "example_data" / "sub-01" / "eeg" / "sub-01_task-RPS_events.tsv"
 AUTHORS_DERIV = RAW_ARCHIVE / "example_data" / "derivatives"  # pair-01_player-*_*.mat

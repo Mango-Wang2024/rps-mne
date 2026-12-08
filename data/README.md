@@ -1,18 +1,16 @@
 # data/ (not tracked)
 
-After running `scripts/01_to_bids.py`:
+Created by `scripts/00_get_data.sh` and the analysis scripts:
 
 ```
 data/
-  bids/                      BIDS dataset, one subject per player
-    sub-0101/                pair 01, player 1
-    sub-0102/                pair 01, player 2
+  raw/                           original dataset (from 00_get_data.sh)
+  bids/                          BIDS dataset, one subject per player (from 01)
+    sub-0101/                    pair 01, player 1
+    sub-0102/                    pair 01, player 2
   derivatives/
-    mne-bids-pipeline-authors/   Run A output (authors' settings)
-    mne-bids-pipeline-ours/      Run B output (our settings)
-    phases-authors/              Run A phase epochs + 250 ms bins
-    phases-ours/                 Run B phase epochs + bins
+    mne-bids-pipeline-authors/   Run A pipeline output
+    mne-bids-pipeline-ours/      Run B pipeline output
+    phases-authors/              Run A phase epochs and time bins
+    phases-ours/                 Run B phase epochs and time bins
 ```
-
-The original OSF archive is read from `../yjxkn-osfstorage-archive`
-(override with the `RPS_RAW_ARCHIVE` environment variable).

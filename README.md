@@ -17,6 +17,7 @@ configs/
   authors.py         MNE-BIDS-Pipeline configuration, Run A
   ours.py            MNE-BIDS-Pipeline configuration, Run B (changes marked CHANGED)
 scripts/
+  00_get_data.sh     download the dataset into data/raw/
   01_to_bids.py      split the hyperscanning recording into two players, write BIDS
   02a_bad_channels.py  mark bad channels
   02b_run_pipeline.sh  MNE-BIDS-Pipeline: reference, filtering, resampling, ICA, epochs
@@ -55,6 +56,7 @@ results/             decoding results and figures (not tracked)
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
+bash   scripts/00_get_data.sh
 python scripts/01_to_bids.py
 python scripts/02a_bad_channels.py --run authors
 bash   scripts/02b_run_pipeline.sh authors
@@ -66,8 +68,15 @@ python scripts/06_plot_fig2.py --run authors
 
 For Run B, repeat from step 02a with `--run ours` and run `02c_ica_review.py` after 02b.
 
-The original OSF archive (DOI 10.17605/OSF.IO/YJXKN) is expected at
-`../yjxkn-osfstorage-archive`; set `RPS_RAW_ARCHIVE` to use another location.
+## Data
+
+`scripts/00_get_data.sh` downloads the pair-01 dataset (about 3.6 GB) into `data/raw/`.
+It requires [Git LFS](https://git-lfs.com) (macOS: `brew install git-lfs`, then
+`git lfs install`) and read access to the data repository.
+
+The data are the example dataset of the OSF archive (DOI 10.17605/OSF.IO/YJXKN).
+An existing local copy is used instead if it is found at `../yjxkn-osfstorage-archive`
+or at the path given in `RPS_RAW_ARCHIVE`.
 
 ## Reference
 
