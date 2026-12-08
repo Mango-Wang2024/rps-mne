@@ -1,9 +1,16 @@
-# Data and outputs stay local (too big for git)
+# Data stay local (too big for git)
 data/*
 !data/README.md
 !data/get_data.py
+
+# Results: figures and small result files made by the repo scripts are tracked;
+# anything else in results/ (e.g. standalone experiments) stays local
 results/*
 !results/.gitkeep
+!results/authors/
+!results/ours/
+results/**/*.fif
+results/**/*.h5
 __pycache__/
 *.pyc
 .venv/
