@@ -1,6 +1,6 @@
 # data/ (not tracked by git)
 
-After running `scripts/01_convert_raw_to_bids_split_players.py`:
+After running `scripts/01_to_bids.py`:
 
 ```
 data/

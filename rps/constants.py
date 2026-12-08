@@ -3,7 +3,7 @@
 PAIR = "01"
 # BIDS subject label -> (player number, channel prefix in the hyperscanning BDF).
 # NOTE: RPS.py maps Player 1 to the "2-" prefix. Verify against the authors' .mat
-# files before trusting it (see qc/qc_compare_with_authors_decoding.py).
+# files before trusting it (see qc/qc_vs_authors.py).
 SUBJECTS = {
     "0101": {"player": 1, "prefix": "2-"},
     "0102": {"player": 2, "prefix": "1-"},
