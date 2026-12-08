@@ -3,7 +3,7 @@
 Authors (FieldTrip): average reference -> interpolate bad channels -> NO filter
 -> downsample to 256 Hz -> epoch -0.2..5 s around the Decision screen.
 
-Run:   bash scripts/02b_run_pipeline.sh authors
+Run:   python scripts/02b_run_pipeline.py --run authors
 Docs:  https://mne.tools/mne-bids-pipeline/stable/settings/
 """
 

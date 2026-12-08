@@ -1,4 +1,4 @@
-"""Step 06 - Draw our version of Figure 2 (decoding over 0-5 s, 4 panels).
+"""Step 06 - Plot decoding time courses over 0-5 s, 4 panels (as in Figure 2 of the paper).
 
 Input : results/<run>/decoding/, results/<run>/stats/
 Output: results/<run>/figures/figure2.png

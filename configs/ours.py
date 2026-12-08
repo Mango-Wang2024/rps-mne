@@ -3,7 +3,7 @@
 Ours: same as Run A, plus a 0.1 Hz high-pass, a 50 Hz notch, and ICA with
 ICLabel (the recording has no EOG channels, so components are labelled by ICLabel).
 
-Run:   bash scripts/02b_run_pipeline.sh ours
+Run:   python scripts/02b_run_pipeline.py --run ours
 Docs:  https://mne.tools/mne-bids-pipeline/stable/settings/
 """
 

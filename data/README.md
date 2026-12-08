@@ -1,11 +1,11 @@
 # data/ (not tracked)
 
-Download the dataset from the repository root with `bash data/get_data.sh`.
+Download the dataset from the repository root with `python data/get_data.py`.
 The folders below are created by that script and the analysis scripts:
 
 ```
 data/
-  raw/                           original dataset (from get_data.sh)
+  raw/                           original dataset (from get_data.py)
   bids/                          BIDS dataset, one subject per player (from 01)
     sub-0101/                    pair 01, player 1
     sub-0102/                    pair 01, player 2

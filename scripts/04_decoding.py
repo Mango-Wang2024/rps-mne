@@ -1,4 +1,4 @@
-"""Step 04 - Time-resolved decoding of the 4 targets (Figure 2 A-D).
+"""Step 04 - Time-resolved decoding of the 4 targets (own, opponent, previous own, previous opponent).
 
 Input : data/derivatives/phases-<run>/
 Output: results/<run>/decoding/sub-*_target-<target>_acc.npy (accuracy per bin)

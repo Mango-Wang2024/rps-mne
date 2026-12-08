@@ -1,37 +1,59 @@
-# Decoding decisions in Rock-Paper-Scissors: reproduction with MNE
+# Decoding decisions in Rock-Paper-Scissors with MNE
 
-Reproduction of Figure 2 of Moerel et al. (2025), *Neural decoding of competitive
-decision-making in Rock-Paper-Scissors*, in Python with MNE and MNE-BIDS-Pipeline,
-using the publicly available pair 01 (two participants).
+Python/MNE reproduction and extension of the EEG decoding analyses of Moerel et al. (2025),
+*Neural decoding of competitive decision-making in Rock-Paper-Scissors*, using the
+publicly available pair 01 (two participants). The analysis starts from the decoding
+of current and previous decisions (Figure 2 of the paper) and is designed to be extended
+with further analyses.
 
 The same scripts are run twice:
 
 - **Run A (`authors`)**: the authors' preprocessing and decoding settings.
 - **Run B (`ours`)**: modified preprocessing and validation choices (table below).
 
+All commands work on Windows, macOS and Linux. On macOS/Linux, use `python3`
+instead of `python` if `python` is not found.
+
 ## Getting started
 
-**1. Clone the repository**
+**1. Install Git and Git LFS** (once per computer)
+
+- Windows: install [Git for Windows](https://git-scm.com/download/win) (includes Git LFS).
+- macOS: `brew install git-lfs`
+- Linux: install `git-lfs` with your package manager.
+
+Then run once:
+
+```bash
+git lfs install
+```
+
+**2. Clone the repository**
 
 ```bash
 git clone https://github.com/Mango-Wang2024/rps-mne.git
 cd rps-mne
 ```
 
-**2. Install the Python packages**
+**3. Create an environment and install the packages**
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+```
+
+Activate it:
+
+- Windows: `.venv\Scripts\activate`
+- macOS/Linux: `source .venv/bin/activate`
+
+```bash
 pip install -r requirements.txt
 ```
 
-**3. Get the data** (about 3.6 GB, into `data/raw/`)
-
-Install [Git LFS](https://git-lfs.com) once (macOS: `brew install git-lfs`, then
-`git lfs install`). Then run:
+**4. Get the data** (about 3.6 GB into `data/raw/`; about 7 GB free disk needed)
 
 ```bash
-bash data/get_data.sh
+python data/get_data.py
 ```
 
 Read access to the data repository (EEG-Rock-Paper-Scissors) is required.
@@ -49,15 +71,15 @@ configs/
 scripts/
   01_to_bids.py      split the hyperscanning recording into two players, write BIDS
   02a_bad_channels.py  mark bad channels
-  02b_run_pipeline.sh  MNE-BIDS-Pipeline: reference, filtering, resampling, ICA, epochs
+  02b_run_pipeline.py  MNE-BIDS-Pipeline: reference, filtering, resampling, ICA, epochs
   02c_ica_review.py  review ICLabel component decisions (Run B)
   03_epochs.py       Decision / Response / Feedback epochs and time bins
   04_decoding.py     LDA with pseudo-trials for the four decoding targets
   05_stats.py        permutation test per participant
-  06_plot_fig.py     decoding time courses (Figure 2)
+  06_plot_fig.py     decoding time courses
   qc_plots.py        quality checks: spectra, butterfly plots, ICA, comparison with authors
 data/
-  get_data.sh        download the dataset into data/raw/
+  get_data.py        download the dataset into data/raw/
                      (raw, BIDS and derivative data are not tracked)
 results/             decoding results and figures (not tracked)
 ```
@@ -86,7 +108,7 @@ results/             decoding results and figures (not tracked)
 ```bash
 python scripts/01_to_bids.py
 python scripts/02a_bad_channels.py --run authors
-bash   scripts/02b_run_pipeline.sh authors
+python scripts/02b_run_pipeline.py --run authors
 python scripts/03_epochs.py --run authors
 python scripts/04_decoding.py --run authors
 python scripts/05_stats.py --run authors
