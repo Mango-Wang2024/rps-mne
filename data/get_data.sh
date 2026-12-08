@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Step 00 - Download the pair-01 dataset into data/raw/ (about 3.6 GB).
+# Download the pair-01 dataset into data/raw/ (about 3.6 GB).
 # Source: the EEG-Rock-Paper-Scissors data repository (copy of the OSF archive,
 # DOI 10.17605/OSF.IO/YJXKN), stored with Git LFS.
 # Requires: git-lfs (macOS: brew install git-lfs; then: git lfs install)
-# Usage: bash scripts/00_get_data.sh
+# Usage (from the repo root): bash data/get_data.sh
 set -euo pipefail
 
 DATA_REPO="https://github.com/Mango-Wang2024/EEG-Rock-Paper-Scissors.git"

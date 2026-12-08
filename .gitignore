@@ -1,6 +1,7 @@
 # Data and outputs stay local (too big for git)
 data/*
 !data/README.md
+!data/get_data.sh
 results/*
 !results/.gitkeep
 __pycache__/

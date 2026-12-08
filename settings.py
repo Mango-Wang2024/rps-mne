@@ -13,7 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parent
 def _find_raw_archive() -> Path:
     """Original OSF archive (raw BDF, events.tsv, authors' .mat files).
 
-    Order: $RPS_RAW_ARCHIVE, then data/raw/ (from scripts/00_get_data.sh),
+    Order: $RPS_RAW_ARCHIVE, then data/raw/ (from data/get_data.sh),
     then ../yjxkn-osfstorage-archive (an existing local copy).
     """
     if "RPS_RAW_ARCHIVE" in os.environ:

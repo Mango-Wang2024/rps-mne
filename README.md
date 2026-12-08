@@ -9,6 +9,36 @@ The same scripts are run twice:
 - **Run A (`authors`)**: the authors' preprocessing and decoding settings.
 - **Run B (`ours`)**: modified preprocessing and validation choices (table below).
 
+## Getting started
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Mango-Wang2024/rps-mne.git
+cd rps-mne
+```
+
+**2. Install the Python packages**
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+**3. Get the data** (about 3.6 GB, into `data/raw/`)
+
+Install [Git LFS](https://git-lfs.com) once (macOS: `brew install git-lfs`, then
+`git lfs install`). Then run:
+
+```bash
+bash data/get_data.sh
+```
+
+Read access to the data repository (EEG-Rock-Paper-Scissors) is required.
+The data are the example dataset of the OSF archive (DOI 10.17605/OSF.IO/YJXKN).
+If a local copy already exists at `../yjxkn-osfstorage-archive` (or at the path
+in `RPS_RAW_ARCHIVE`), it is used and this step can be skipped.
+
 ## Structure
 
 ```
@@ -17,7 +47,6 @@ configs/
   authors.py         MNE-BIDS-Pipeline configuration, Run A
   ours.py            MNE-BIDS-Pipeline configuration, Run B (changes marked CHANGED)
 scripts/
-  00_get_data.sh     download the dataset into data/raw/
   01_to_bids.py      split the hyperscanning recording into two players, write BIDS
   02a_bad_channels.py  mark bad channels
   02b_run_pipeline.sh  MNE-BIDS-Pipeline: reference, filtering, resampling, ICA, epochs
@@ -25,9 +54,11 @@ scripts/
   03_epochs.py       Decision / Response / Feedback epochs and time bins
   04_decoding.py     LDA with pseudo-trials for the four decoding targets
   05_stats.py        permutation test per participant
-  06_plot_fig.py    decoding time courses (Figure 2)
+  06_plot_fig.py     decoding time courses (Figure 2)
   qc_plots.py        quality checks: spectra, butterfly plots, ICA, comparison with authors
-data/                BIDS data and derivatives (not tracked)
+data/
+  get_data.sh        download the dataset into data/raw/
+                     (raw, BIDS and derivative data are not tracked)
 results/             decoding results and figures (not tracked)
 ```
 
@@ -50,13 +81,9 @@ results/             decoding results and figures (not tracked)
 | 13 | Cross-validation | 10-fold, random trials | 10-fold; leave-one-block-out as variant | Response mapping changes per block |
 | 14 | Statistics | Bayesian t-test across participants | permutation test per participant | Group inference not possible with n = 2 |
 
-## Usage
+## Running the analysis
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-bash   scripts/00_get_data.sh
 python scripts/01_to_bids.py
 python scripts/02a_bad_channels.py --run authors
 bash   scripts/02b_run_pipeline.sh authors
@@ -67,16 +94,7 @@ python scripts/06_plot_fig.py --run authors
 ```
 
 For Run B, repeat from step 02a with `--run ours` and run `02c_ica_review.py` after 02b.
-
-## Data
-
-`scripts/00_get_data.sh` downloads the pair-01 dataset (about 3.6 GB) into `data/raw/`.
-It requires [Git LFS](https://git-lfs.com) (macOS: `brew install git-lfs`, then
-`git lfs install`) and read access to the data repository.
-
-The data are the example dataset of the OSF archive (DOI 10.17605/OSF.IO/YJXKN).
-An existing local copy is used instead if it is found at `../yjxkn-osfstorage-archive`
-or at the path given in `RPS_RAW_ARCHIVE`.
+Quality-check plots: `python scripts/qc_plots.py <psd|butterfly|ica|vs_authors> --run authors`.
 
 ## Reference
 
