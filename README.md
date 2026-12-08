@@ -25,7 +25,7 @@ scripts/
   03_epochs.py       Decision / Response / Feedback epochs and time bins
   04_decoding.py     LDA with pseudo-trials for the four decoding targets
   05_stats.py        permutation test per participant
-  06_plot_fig2.py    decoding time courses (Figure 2)
+  06_plot_fig.py    decoding time courses (Figure 2)
   qc_plots.py        quality checks: spectra, butterfly plots, ICA, comparison with authors
 data/                BIDS data and derivatives (not tracked)
 results/             decoding results and figures (not tracked)
@@ -63,7 +63,7 @@ bash   scripts/02b_run_pipeline.sh authors
 python scripts/03_epochs.py --run authors
 python scripts/04_decoding.py --run authors
 python scripts/05_stats.py --run authors
-python scripts/06_plot_fig2.py --run authors
+python scripts/06_plot_fig.py --run authors
 ```
 
 For Run B, repeat from step 02a with `--run ours` and run `02c_ica_review.py` after 02b.
