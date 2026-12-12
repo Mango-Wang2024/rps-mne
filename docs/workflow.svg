@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1215" viewBox="0 0 680 1215" role="img">
+<title>rps-mne workflow: steps, scripts, data and status</title>
+<style>
+  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .th { font-size: 14px; font-weight: 500; fill: #1f1e1d; }
+  .ts { font-size: 12px; fill: #5f5e5a; }
+  .arr { stroke: #73726c; stroke-width: 1.5; fill: none; }
+  .rule { stroke: #b4b2a9; stroke-width: 1; }
+  .c-gray > rect, rect.c-gray { fill: #F1EFE8; stroke: #5F5E5A; }
+  .c-gray > text { fill: #444441; }
+  .c-purple > rect, rect.c-purple { fill: #EEEDFE; stroke: #534AB7; }
+  .c-purple > text { fill: #3C3489; }
+  .c-teal > rect, rect.c-teal { fill: #E1F5EE; stroke: #0F6E56; }
+  .c-teal > text { fill: #085041; }
+  .c-green > rect { fill: #EAF3DE; stroke: #3B6D11; }
+  .c-green > text { fill: #27500A; }
+  .c-amber > rect { fill: #FAEEDA; stroke: #854F0B; }
+  .c-amber > text { fill: #633806; }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#73726c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="680" height="1215" fill="#ffffff"/>
+
+<line class="rule" x1="28" y1="376" x2="28" y2="1122"/>
+<line class="rule" x1="28" y1="376" x2="36" y2="376"/>
+<line class="rule" x1="28" y1="1122" x2="36" y2="1122"/>
+<text class="ts" x="18" y="749" text-anchor="middle" transform="rotate(-90 18 749)">Steps 2a–5 run twice: --run authors, then --run ours</text>
+
+<g class="c-gray"><rect x="40" y="40" width="260" height="56" rx="8" stroke-width="0.5"/><text class="th" x="170" y="60" text-anchor="middle" dominant-baseline="central">Online dataset (GitHub)</text><text class="ts" x="170" y="80" text-anchor="middle" dominant-baseline="central">EEG-Rock-Paper-Scissors repo</text></g>
+<line x1="170" y1="96" x2="170" y2="174" class="arr" marker-end="url(#arrow)"/>
+<g class="c-green"><rect x="96" y="116" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="124" y="126" text-anchor="middle" dominant-baseline="central">done</text></g>
+<text class="th" x="190" y="126" dominant-baseline="central">Step 0 · data/get_data.py</text>
+<text class="ts" x="190" y="146" dominant-baseline="central">download the recording (once)</text>
+
+<g class="c-purple"><rect x="40" y="176" width="260" height="56" rx="8" stroke-width="0.5"/><text class="th" x="170" y="196" text-anchor="middle" dominant-baseline="central">Raw recording</text><text class="ts" x="170" y="216" text-anchor="middle" dominant-baseline="central">data/raw/ · both players, one file</text></g>
+<line x1="170" y1="232" x2="170" y2="310" class="arr" marker-end="url(#arrow)"/>
+<g class="c-green"><rect x="96" y="252" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="124" y="262" text-anchor="middle" dominant-baseline="central">done</text></g>
+<text class="th" x="190" y="262" dominant-baseline="central">Step 1 · 01_to_bids.py</text>
+<text class="ts" x="190" y="282" dominant-baseline="central">split into 2 players, BIDS format (once)</text>
+
+<g class="c-purple"><rect x="40" y="312" width="260" height="56" rx="8" stroke-width="0.5"/><text class="th" x="170" y="332" text-anchor="middle" dominant-baseline="central">BIDS data</text><text class="ts" x="170" y="352" text-anchor="middle" dominant-baseline="central">data/bids/ · sub-0101, sub-0102</text></g>
+<line x1="170" y1="368" x2="170" y2="486" class="arr" marker-end="url(#arrow)"/>
+<g class="c-amber"><rect x="96" y="384" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="124" y="394" text-anchor="middle" dominant-baseline="central">to do</text></g>
+<text class="th" x="190" y="394" dominant-baseline="central">Step 2a · 02a_bad_channels.py</text>
+<text class="ts" x="190" y="412" dominant-baseline="central">mark broken electrodes (LOF 1.5)</text>
+<g class="c-green"><rect x="96" y="436" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="124" y="446" text-anchor="middle" dominant-baseline="central">done</text></g>
+<text class="th" x="190" y="446" dominant-baseline="central">Step 2b · 02b_run_pipeline.py</text>
+<text class="ts" x="190" y="464" dominant-baseline="central">filter, reference, 256 Hz, ICA, trials</text>
+
+<g class="c-purple"><rect x="40" y="488" width="260" height="110" rx="8" stroke-width="0.5"/><text class="th" x="170" y="524" text-anchor="middle" dominant-baseline="central">Clean trials</text><text class="ts" x="170" y="546" text-anchor="middle" dominant-baseline="central">data/derivatives/</text><text class="ts" x="170" y="564" text-anchor="middle" dominant-baseline="central">mne-bids-pipeline-&lt;run&gt;/</text></g>
+
+<line x1="300" y1="513" x2="458" y2="513" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="379" y="503" text-anchor="middle">02c_ica_review.py</text>
+<g class="c-green"><rect x="351" y="520" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="379" y="530" text-anchor="middle" dominant-baseline="central">done</text></g>
+<g class="c-teal"><rect x="460" y="488" width="190" height="50" rx="8" stroke-width="0.5"/><text class="th" x="555" y="505" text-anchor="middle" dominant-baseline="central">ICA review plots</text><text class="ts" x="555" y="523" text-anchor="middle" dominant-baseline="central">results/ours/ica_review/</text></g>
+
+<line x1="300" y1="573" x2="458" y2="573" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="379" y="563" text-anchor="middle">qc_plots.py</text>
+<g class="c-amber"><rect x="351" y="580" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="379" y="590" text-anchor="middle" dominant-baseline="central">partly</text></g>
+<g class="c-teal"><rect x="460" y="548" width="190" height="50" rx="8" stroke-width="0.5"/><text class="th" x="555" y="565" text-anchor="middle" dominant-baseline="central">Quality-check plots</text><text class="ts" x="555" y="583" text-anchor="middle" dominant-baseline="central">results/&lt;run&gt;/qc/</text></g>
+<text class="ts" x="555" y="616" text-anchor="middle">ICA grid done · spectra, butterfly to do</text>
+
+<line x1="170" y1="598" x2="170" y2="716" class="arr" marker-end="url(#arrow)"/>
+<g class="c-amber"><rect x="96" y="647" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="124" y="657" text-anchor="middle" dominant-baseline="central">to do</text></g>
+<text class="th" x="190" y="648" dominant-baseline="central">Step 3 · 03_epochs.py</text>
+<text class="ts" x="190" y="666" dominant-baseline="central">3 phases, 250 ms bins, drop 1st trial/block</text>
+
+<g class="c-purple"><rect x="40" y="718" width="260" height="56" rx="8" stroke-width="0.5"/><text class="th" x="170" y="738" text-anchor="middle" dominant-baseline="central">Phase trials</text><text class="ts" x="170" y="758" text-anchor="middle" dominant-baseline="central">data/derivatives/phases-&lt;run&gt;/</text></g>
+<line x1="170" y1="774" x2="170" y2="892" class="arr" marker-end="url(#arrow)"/>
+<g class="c-amber"><rect x="96" y="823" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="124" y="833" text-anchor="middle" dominant-baseline="central">to do</text></g>
+<text class="th" x="190" y="824" dominant-baseline="central">Step 4 · 04_decoding.py</text>
+<text class="ts" x="190" y="842" dominant-baseline="central">LDA decoding, 4 targets, per player</text>
+
+<g class="c-teal"><rect x="40" y="894" width="260" height="56" rx="8" stroke-width="0.5"/><text class="th" x="170" y="914" text-anchor="middle" dominant-baseline="central">Decoding accuracy</text><text class="ts" x="170" y="934" text-anchor="middle" dominant-baseline="central">results/&lt;run&gt;/decoding/</text></g>
+<line x1="170" y1="950" x2="170" y2="1068" class="arr" marker-end="url(#arrow)"/>
+<g class="c-amber"><rect x="96" y="999" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="124" y="1009" text-anchor="middle" dominant-baseline="central">to do</text></g>
+<text class="th" x="190" y="1000" dominant-baseline="central">Step 5 · 05_plot_fig.py</text>
+<text class="ts" x="190" y="1018" dominant-baseline="central">our curves vs the authors' curves</text>
+
+<g class="c-gray"><rect x="460" y="972" width="190" height="56" rx="8" stroke-width="0.5"/><text class="th" x="555" y="992" text-anchor="middle" dominant-baseline="central">Authors' results</text><text class="ts" x="555" y="1012" text-anchor="middle" dominant-baseline="central">pair-01 .mat files</text></g>
+<path d="M555 1028 L555 1098 L302 1098" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-teal"><rect x="40" y="1070" width="260" height="56" rx="8" stroke-width="0.5"/><text class="th" x="170" y="1090" text-anchor="middle" dominant-baseline="central">Decoding figure (like Fig. 2)</text><text class="ts" x="170" y="1110" text-anchor="middle" dominant-baseline="central">results/&lt;run&gt;/figures/</text></g>
+
+<rect class="c-gray" x="40" y="1162" width="14" height="14" rx="3" stroke-width="0.5"/><text class="ts" x="60" y="1169" dominant-baseline="central">Source</text>
+<rect class="c-purple" x="120" y="1162" width="14" height="14" rx="3" stroke-width="0.5"/><text class="ts" x="140" y="1169" dominant-baseline="central">Data (stays on your PC)</text>
+<rect class="c-teal" x="300" y="1162" width="14" height="14" rx="3" stroke-width="0.5"/><text class="ts" x="320" y="1169" dominant-baseline="central">Results (go to GitHub)</text>
+<text class="ts" x="480" y="1169" dominant-baseline="central">.py files are in scripts/</text>
+<text class="ts" x="40" y="1195" dominant-baseline="central">&lt;run&gt; = authors or ours · each step needs the box above it to exist first</text>
+</svg>

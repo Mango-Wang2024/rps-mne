@@ -62,6 +62,12 @@ The data are the example dataset of the OSF archive (DOI 10.17605/OSF.IO/YJXKN).
 If a local copy already exists at `../yjxkn-osfstorage-archive` (or at the path
 in `RPS_RAW_ARCHIVE`), it is used and this step can be skipped.
 
+## Workflow
+
+Run the steps from top to bottom; each step needs the output of the one above it.
+
+![Workflow](docs/workflow.svg)
+
 ## Structure
 
 ```
@@ -79,6 +85,8 @@ scripts/
   04_decoding.py     LDA with pseudo-trials for the four decoding targets
   05_plot_fig.py     decoding time courses, compared with the authors' curves
   qc_plots.py        quality checks: spectra, butterfly plots, ICA, comparison with authors
+docs/
+  workflow.svg       workflow diagram (above)
 data/
   get_data.py        download the dataset into data/raw/
                      (raw, BIDS and derivative data are not tracked)
