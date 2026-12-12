@@ -1,16 +1,18 @@
 """Step 03 - Turn the pipeline's 5 s epochs into the authors' three phases and time bins.
 
 Input : pipeline epochs (one -0.2..5 s epoch per game) + behaviour from events.tsv
-Output: data/derivatives/phases-<run>/sub-*_phase-<decision|response|feedback>_epo.fif
-        with metadata columns: block, trial, self, other, self_prev, other_prev, outcome
+Output: data/derivatives/phases-<run>/bin-<250|50>ms/sub-*_phase-<decision|response|feedback>_epo.fif
+        all 480 trials, with metadata columns:
+        block, trial, self, other, self_prev, other_prev, outcome (0 = no response)
 
 Steps (TODO), following step2a_decoding.m:
   1. Interpolate bad channels (epochs.interpolate_bads()).
   2. Attach behaviour metadata; for player 2, 'self' = player2_resp, 'other' = player1_resp.
-  3. Drop the first trial of each block (468 trials remain).
-  4. Crop each phase with settings.PHASES, re-zero it to its screen onset, and
+     Keep every trial: removing trials is done in 04_decoding.py, per target.
+  3. Crop each phase with settings.PHASES, re-zero it to its screen onset, and
      baseline -0.2..0 per phase.
-  5. Average into bins of settings.BIN_WIDTH_S (250 ms; 50 ms as a variant).
+  4. Average into bins of settings.BIN_WIDTH_S (250 ms; 50 ms as a variant): the mean of
+     the samples strictly inside each window, labelled by the window's end time.
 """
 
 import argparse

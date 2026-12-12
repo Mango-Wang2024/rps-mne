@@ -1,7 +1,7 @@
 """Step 05 - Plot decoding time courses over 0-5 s, 4 panels (as in Figure 2 of the paper).
 
-Input : results/<run>/decoding/
-Output: results/<run>/figures/figure2.png
+Input : results/<run>/decoding/bin-<250|50>ms/
+Output: results/<run>/figures/figure2_bin-<250|50>ms.png
 
 Steps (TODO):
   1. Plot one line per player across Decision (0-2 s), Response (2-4 s), Feedback (4-5 s).

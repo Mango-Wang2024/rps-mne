@@ -103,13 +103,13 @@
 <g class="c-amber"><rect x="140" y="680" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="168" y="690" text-anchor="middle" dominant-baseline="central">to do</text></g>
 <text class="th" x="250" y="690" dominant-baseline="central">Step 3 · 03_epochs.py</text>
 <text class="ts" x="250" y="708" dominant-baseline="central">repair bad channels · 3 phases</text>
-<text class="ts" x="250" y="724" dominant-baseline="central">drop 1st trial per block</text>
+<text class="ts" x="250" y="724" dominant-baseline="central">all 480 trials, labels kept</text>
 <text class="ts" x="250" y="740" dominant-baseline="central">250 ms bins</text>
 <line x1="700" y1="634" x2="700" y2="774" class="arr" marker-end="url(#arrow)"/>
 <g class="c-amber"><rect x="610" y="680" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="638" y="690" text-anchor="middle" dominant-baseline="central">to do</text></g>
 <text class="th" x="720" y="690" dominant-baseline="central">Step 3 · 03_epochs.py</text>
 <text class="ts" x="720" y="708" dominant-baseline="central">repair bad channels · 3 phases</text>
-<text class="ts" x="720" y="724" dominant-baseline="central">drop 1st trial per block</text>
+<text class="ts" x="720" y="724" dominant-baseline="central">all 480 trials, labels kept</text>
 <text class="ts diff" x="720" y="740" dominant-baseline="central">250 and 50 ms bins</text>
 <g class="c-purple"><rect x="100" y="776" width="260" height="56" rx="8" stroke-width="0.5"/>
 <text class="th" x="230.0" y="795.0" text-anchor="middle" dominant-baseline="central">Phase trials</text>
@@ -120,15 +120,17 @@
 <text class="ts" x="700.0" y="814.0" text-anchor="middle" dominant-baseline="central">data/derivatives/phases-ours/</text>
 </g>
 <line x1="230" y1="832" x2="230" y2="950" class="arr" marker-end="url(#arrow)"/>
-<g class="c-amber"><rect x="140" y="866.0" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="168" y="876.0" text-anchor="middle" dominant-baseline="central">to do</text></g>
-<text class="th" x="250" y="876.0" dominant-baseline="central">Step 4 · 04_decoding.py</text>
-<text class="ts" x="250" y="894.0" dominant-baseline="central">drop no-response trials per target</text>
-<text class="ts" x="250" y="910.0" dominant-baseline="central">LDA, 4 targets, per player</text>
+<g class="c-amber"><rect x="140" y="858.0" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="168" y="868.0" text-anchor="middle" dominant-baseline="central">to do</text></g>
+<text class="th" x="250" y="868.0" dominant-baseline="central">Step 4 · 04_decoding.py</text>
+<text class="ts" x="250" y="886.0" dominant-baseline="central">drop 1st trial per block</text>
+<text class="ts" x="250" y="902.0" dominant-baseline="central">drop no-response trials per target</text>
+<text class="ts" x="250" y="918.0" dominant-baseline="central">LDA, 4 targets, per player</text>
 <line x1="700" y1="832" x2="700" y2="950" class="arr" marker-end="url(#arrow)"/>
-<g class="c-amber"><rect x="610" y="866.0" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="638" y="876.0" text-anchor="middle" dominant-baseline="central">to do</text></g>
-<text class="th" x="720" y="876.0" dominant-baseline="central">Step 4 · 04_decoding.py</text>
-<text class="ts" x="720" y="894.0" dominant-baseline="central">drop no-response trials per target</text>
-<text class="ts" x="720" y="910.0" dominant-baseline="central">LDA, 4 targets, per player</text>
+<g class="c-amber"><rect x="610" y="858.0" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="638" y="868.0" text-anchor="middle" dominant-baseline="central">to do</text></g>
+<text class="th" x="720" y="868.0" dominant-baseline="central">Step 4 · 04_decoding.py</text>
+<text class="ts" x="720" y="886.0" dominant-baseline="central">drop 1st trial per block</text>
+<text class="ts" x="720" y="902.0" dominant-baseline="central">drop no-response trials per target</text>
+<text class="ts" x="720" y="918.0" dominant-baseline="central">LDA, 4 targets, per player</text>
 <g class="c-teal"><rect x="100" y="952" width="260" height="56" rx="8" stroke-width="0.5"/>
 <text class="th" x="230.0" y="971.0" text-anchor="middle" dominant-baseline="central">Decoding accuracy</text>
 <text class="ts" x="230.0" y="990.0" text-anchor="middle" dominant-baseline="central">results/authors/decoding/</text>
