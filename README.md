@@ -95,21 +95,23 @@ results/             decoding results and figures (not tracked)
 
 ## Pipeline: authors vs. this reproduction
 
-| # | Step | `authors` | `ours` | Rationale |
-|---|---|---|---|---|
-| 1 | Data | pair 01, 2 participants | same | Only pair 01 is publicly available |
-| 2 | Bad channels | visual inspection, interpolated (list not public, so none here) | LOF, threshold 1.5, interpolated | Reproducible, stated criterion |
-| 3 | Reference | average (bad channels left out, repaired in step 3) | same | MNE default; keeps bad-channel noise out of the reference |
-| 4 | High-pass | none | 0.1 Hz | Slow drift removal |
-| 5 | Line noise | none | same | |
-| 6 | Downsampling | 256 Hz | same | |
-| 7 | Artefacts | none | ICA + ICLabel, non-brain components with p > 0.8 removed | No EOG channels recorded |
-| 8 | Epochs | Decision / Response / Feedback, −200–0 ms baseline per phase | same | |
-| 9 | Trials | first trial of each block removed; no-response trials removed separately for each decoding target | same | As in the authors' code |
-| 10 | Time bins | 250 ms | 250 ms and 50 ms | Finer timing, but noisier; only 250 ms can be compared with the authors |
-| 11 | Pseudo-trials | 20 per fold and class, 4 trials each | same | |
-| 12 | Classifier | LDA, λ = 0.01 | same | |
-| 13 | Cross-validation | 10-fold, random trials | 10-fold; leave-one-block-out as variant | Response mapping changes per block |
+All scripts are in `scripts/`. Which ones are already written is shown in the workflow diagram above.
+
+| # | Step | Script | `authors` | `ours` | Rationale |
+|---|---|---|---|---|---|
+| 1 | Data | `01_to_bids.py` | pair 01, 2 participants | same | Only pair 01 is publicly available |
+| 2 | Bad channels | `02a_bad_channels.py` | visual inspection, interpolated (list not public, so none here) | LOF, threshold 1.5, interpolated | Reproducible, stated criterion |
+| 3 | Reference | `02b_run_pipeline.py` | average (bad channels left out, repaired in step 3) | same | MNE default; keeps bad-channel noise out of the reference |
+| 4 | High-pass | `02b_run_pipeline.py` | none | 0.1 Hz | Slow drift removal |
+| 5 | Line noise | `02b_run_pipeline.py` | none | same | |
+| 6 | Downsampling | `02b_run_pipeline.py` | 256 Hz | same | |
+| 7 | Artefacts | `02b_run_pipeline.py`, `02c_ica_review.py` | none | ICA + ICLabel, non-brain components with p > 0.8 removed | No EOG channels recorded |
+| 8 | Epochs | `03_epochs.py` | Decision / Response / Feedback, −200–0 ms baseline per phase | same | |
+| 9 | Trials | `03_epochs.py`, `04_decoding.py` | first trial of each block removed; no-response trials removed separately for each decoding target | same | As in the authors' code |
+| 10 | Time bins | `03_epochs.py` | 250 ms | 250 ms and 50 ms | Finer timing, but noisier; only 250 ms can be compared with the authors |
+| 11 | Pseudo-trials | `04_decoding.py` | 20 per fold and class, 4 trials each | same | |
+| 12 | Classifier | `04_decoding.py` | LDA, λ = 0.01 | same | |
+| 13 | Cross-validation | `04_decoding.py` | 10-fold, random trials | 10-fold; leave-one-block-out as variant | Response mapping changes per block |
 
 Remaining differences between the `authors` run and the paper:
 
