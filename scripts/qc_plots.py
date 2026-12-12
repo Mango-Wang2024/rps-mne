@@ -1,6 +1,6 @@
 """Quality-check plots: spectra, raw vs processed, butterfly, ICA, comparison with the authors.
 
-Usage: python scripts/qc_plots.py <psd|overlay|butterfly|ica|vs_authors> --run authors|ours [--subject 0102]
+Usage: python scripts/qc_plots.py <psd|overlay|butterfly|ica|sources|vs_authors> --run authors|ours [--subject 0102]
 Output: results/<run>/qc/sub-XXXX_<plot>.png
 
 psd         "Did our filter work?": mean spectrum (0.1-100 Hz, log axis) of the unprocessed data,
@@ -12,6 +12,8 @@ butterfly   Average of all 480 preprocessed trials, every channel one line, plus
             All trials (rock, paper, scissors) are averaged: this shows the response to the
             screens, not the information that is decoded.
 ica         Topographies of all ICA components with their ICLabel label (`ours` only).
+sources     Spectrum of every ICA component's time course, removed ones in red (`ours` only).
+            Shows what each component is: eye = low frequencies, muscle = high, brain = alpha.
 vs_authors  Agreement of our `authors` decoding with the authors' pair-01 results.
             TODO: load settings.AUTHORS_DERIV/pair-01_player-*_decoding.mat
             (scipy.io.loadmat, or h5py for v7.3 files); per player and target,
@@ -216,6 +218,40 @@ def plot_ica(run: str, subjects: list[str]) -> None:
         print(f"Saved {path}")
 
 
+def plot_sources(run: str, subjects: list[str]) -> None:
+    """Spectrum of every ICA component's time course (source), drawn by MNE; removed ones in red."""
+    import matplotlib.pyplot as plt
+    import mne
+    import pandas as pd
+    from matplotlib.lines import Line2D
+
+    require_ours(run, "sources")
+    for subject in subjects:
+        folder = settings.pipeline_deriv(run) / f"sub-{subject}" / "eeg"
+        ica = mne.preprocessing.read_ica(folder / f"sub-{subject}_proc-ica_ica.fif", verbose="error")
+        status = pd.read_csv(folder / f"sub-{subject}_proc-ica_components.tsv", sep="\t")["status"]
+        raw = load_continuous(run, subject, "proc-filt_raw", interpolate=False)
+        sources = ica.get_sources(raw)  # one 'misc' channel per component
+        spec = sources.compute_psd(method="welch", fmin=1, fmax=100, n_fft=int(2 * raw.info["sfreq"]),
+                                   picks="all", verbose="error")
+        fig, ax = plt.subplots(figsize=(9, 5))
+        spec.plot(picks="all", average=False, dB=True, amplitude=False, axes=ax, show=False)
+        lines = [ln for ln in ax.get_lines() if len(ln.get_xdata()) > 10]
+        removed = (status == "bad").to_numpy()
+        for idx, ln in enumerate(lines):  # kept in grey behind, removed in red on top
+            ln.set_color("tab:red" if removed[idx] else "0.7")
+            ln.set_linewidth(1.0 if removed[idx] else 0.6)
+            ln.set_zorder(3 if removed[idx] else 2)
+        ax.legend([Line2D([], [], color="tab:red", ls="--"), Line2D([], [], color="0.7")],
+                  [f"removed ({removed.sum()})", f"kept ({(~removed).sum()})"], loc="upper right", fontsize=9)
+        ax.set_title(f"Source power spectrum: ICA components, sub-{subject}")
+        fig.tight_layout()
+        path = qc_dir(run) / f"sub-{subject}_ica_sources_psd.png"
+        fig.savefig(path, dpi=130)
+        plt.close(fig)
+        print(f"Saved {path}")
+
+
 def plot_vs_authors(run: str, subjects: list[str]) -> None:
     raise NotImplementedError
 
@@ -225,6 +261,7 @@ PLOTS = {
     "overlay": plot_overlay,
     "butterfly": plot_butterfly,
     "ica": plot_ica,
+    "sources": plot_sources,
     "vs_authors": plot_vs_authors,
 }
 
