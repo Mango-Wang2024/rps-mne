@@ -131,9 +131,11 @@ Remaining differences between the `authors` run and the paper:
 
 - **Bad channels:** the authors' list (`participants.tsv`) is not public. Comparing our data with
   the authors' preprocessed data shows that they repaired only T8 of player 2, so we use that.
-- **Order of reference and repair:** bad channels are left out of the average reference and
-  interpolated afterwards in `03_epochs.py` (MNE default). The authors interpolated before re-referencing.
-  Both give the same result when there are no bad channels.
+- **Order of reference and repair:** the pipeline computes the average reference without the bad
+  channels; `03_epochs.py` then repairs them and re-applies the average over all 64 channels.
+  The authors repaired first and then averaged over all 64, so the result is the same; only the
+  route differs (the pipeline has no repair step before the reference, and ICA works better
+  without the repaired channel).
 - **Random pseudo-trials:** the authors' MATLAB random seeds cannot be reproduced in Python,
   so small differences between the curves are expected.
 

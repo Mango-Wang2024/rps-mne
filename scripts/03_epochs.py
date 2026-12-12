@@ -6,7 +6,10 @@ Output: data/derivatives/phases-<run>/bin-<250|50>ms/sub-*_phase-<decision|respo
         block, trial, self, other, self_prev, other_prev, outcome (0 = no response)
 
 Steps (TODO), following step2a_decoding.m:
-  1. Interpolate bad channels (epochs.interpolate_bads()).
+  1. Interpolate bad channels (epochs.interpolate_bads()), then re-apply the average
+     reference over all 64 channels (epochs.set_eeg_reference("average")). The pipeline
+     computed the average without the bad channels; re-averaging after the repair gives
+     the authors' order (repair first, then average over all 64).
   2. Attach behaviour metadata; for player 2, 'self' = player2_resp, 'other' = player1_resp.
      Keep every trial: removing trials is done in 04_decoding.py, per target.
   3. Crop each phase with settings.PHASES, re-zero it to its screen onset, and
