@@ -164,6 +164,8 @@ ICLabel decides automatically which ICA components are noise, and it can be wron
    `0101  4  remove  ring-shaped map, not brain-like` (separated by tabs).
 3. Run `python scripts/02c_ica_review.py` again. It applies your decisions and
    re-runs only the ICA-removal step of the pipeline.
+Step 02b also saves the pipeline's HTML report per player in `results/<run>/reports/`
+(raw data, spectra, ICA, trials); open it in a browser.
 Quality-check plots: `python scripts/qc_plots.py <psd|butterfly|ica|vs_authors> --run authors`.
 
 ## Reference
