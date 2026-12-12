@@ -1,6 +1,6 @@
-"""MNE-BIDS-Pipeline config, Run B: our changed preprocessing (differences marked "CHANGED").
+"""MNE-BIDS-Pipeline config for `ours`: our changed preprocessing (differences marked "CHANGED").
 
-Ours: same as Run A, plus a 0.1 Hz high-pass and ICA with
+Same as `authors`, plus a 0.1 Hz high-pass and ICA with
 ICLabel (the recording has no EOG channels, so components are labelled by ICLabel).
 
 Run:   python scripts/02b_run_pipeline.py --run ours

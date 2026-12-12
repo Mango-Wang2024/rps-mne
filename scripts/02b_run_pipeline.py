@@ -34,5 +34,10 @@ def main(run: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--run", choices=["authors", "ours"], default="authors")
+    parser.add_argument(
+        "--run",
+        choices=["authors", "ours"],
+        default="authors",
+        help="authors = the paper's settings; ours = authors + 0.1 Hz high-pass + ICA",
+    )
     main(parser.parse_args().run)

@@ -6,10 +6,11 @@ publicly available pair 01 (two participants). The analysis starts from the deco
 of current and previous decisions (Figure 2 of the paper) and is designed to be extended
 with further analyses.
 
-The same scripts are run twice:
+The same scripts can be run with two sets of settings, chosen with `--run`:
 
-- **Run A (`authors`)**: the authors' preprocessing and decoding settings.
-- **Run B (`ours`)**: modified preprocessing and validation choices (table below).
+- **`authors`**: exactly the authors' settings, to reproduce their result.
+- **`ours`**: the same, plus a 0.1 Hz high-pass filter and ICA artefact removal,
+  to test whether extra cleaning changes the result.
 
 All commands work on Windows, macOS and Linux. On macOS/Linux, use `python3`
 instead of `python` if `python` is not found.
@@ -66,17 +67,16 @@ in `RPS_RAW_ARCHIVE`), it is used and this step can be skipped.
 ```
 settings.py          paths and fixed study parameters
 configs/
-  authors.py         MNE-BIDS-Pipeline configuration, Run A
-  ours.py            MNE-BIDS-Pipeline configuration, Run B (changes marked CHANGED)
+  authors.py         MNE-BIDS-Pipeline settings: the authors' choices
+  ours.py            MNE-BIDS-Pipeline settings: our changes (marked CHANGED)
 scripts/
   01_to_bids.py      split the hyperscanning recording into two players, write BIDS
   02a_bad_channels.py  mark bad channels
   02b_run_pipeline.py  MNE-BIDS-Pipeline: reference, filtering, resampling, ICA, epochs
-  02c_ica_review.py  review ICLabel component decisions (Run B)
+  02c_ica_review.py  review ICLabel component decisions (`ours` only)
   03_epochs.py       Decision / Response / Feedback epochs and time bins
   04_decoding.py     LDA with pseudo-trials for the four decoding targets
-  05_stats.py        permutation test per participant
-  06_plot_fig.py     decoding time courses
+  05_plot_fig.py     decoding time courses, compared with the authors' curves
   qc_plots.py        quality checks: spectra, butterfly plots, ICA, comparison with authors
 data/
   get_data.py        download the dataset into data/raw/
@@ -86,7 +86,7 @@ results/             decoding results and figures (not tracked)
 
 ## Pipeline: authors vs. this reproduction
 
-| # | Step | Run A (authors) | Run B (ours) | Rationale |
+| # | Step | `authors` | `ours` | Rationale |
 |---|---|---|---|---|
 | 1 | Data | pair 01, 2 participants | same | Only pair 01 is publicly available |
 | 2 | Bad channels | visual inspection, interpolated | LOF, threshold 1.5, interpolated | Reproducible, stated criterion |
@@ -101,7 +101,6 @@ results/             decoding results and figures (not tracked)
 | 11 | Pseudo-trials | 20 per fold and class, 4 trials each | same | |
 | 12 | Classifier | LDA, λ = 0.01 | same | |
 | 13 | Cross-validation | 10-fold, random trials | 10-fold; leave-one-block-out as variant | Response mapping changes per block |
-| 14 | Statistics | Bayesian t-test across participants | permutation test per participant | Group inference not possible with n = 2 |
 
 ## Running the analysis
 
@@ -111,11 +110,11 @@ python scripts/02a_bad_channels.py --run authors
 python scripts/02b_run_pipeline.py --run authors
 python scripts/03_epochs.py --run authors
 python scripts/04_decoding.py --run authors
-python scripts/05_stats.py --run authors
-python scripts/06_plot_fig.py --run authors
+python scripts/05_plot_fig.py --run authors
 ```
 
-For Run B, repeat from step 02a with `--run ours` and run `02c_ica_review.py` after 02b.
+For `ours`, repeat from step 02a with `--run ours`, and run
+`02c_ica_review.py --run ours` after 02b. Step 01 is run only once.
 Quality-check plots: `python scripts/qc_plots.py <psd|butterfly|ica|vs_authors> --run authors`.
 
 ## Reference

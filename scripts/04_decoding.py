@@ -9,7 +9,7 @@ Steps (TODO), following step2a_decoding.m (CoSMoMVPA -> scikit-learn):
   3. In each fold, build 20 pseudo-trials per class by averaging 4 trials.
   4. Shrinkage LDA (regularisation 0.01) on the 64 channel voltages, per time bin.
   5. Accuracy averaged over the 3 classes; fix the random seed.
-  Variant (Run B): leave-one-block-out CV (12 folds; pseudo-trials only in training).
+  Variant: leave-one-block-out CV (12 folds; pseudo-trials only in training).
 """
 
 import argparse
@@ -26,5 +26,10 @@ def main(run: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--run", choices=["authors", "ours"], default="authors")
+    parser.add_argument(
+        "--run",
+        choices=["authors", "ours"],
+        default="authors",
+        help="authors = the paper's settings; ours = authors + 0.1 Hz high-pass + ICA",
+    )
     main(parser.parse_args().run)

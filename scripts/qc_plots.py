@@ -8,9 +8,9 @@ psd         Power spectra before vs after preprocessing (frequency-domain view).
             check that slow drift is removed (50 Hz line noise is not filtered).
 butterfly   Phase averages (Decision/Response/Feedback), all 64 channels overlaid.
             TODO: evoked per phase from data/derivatives/phases-<run>/, raw vs cleaned.
-ica         Topographies of all ICA components with their ICLabel label (Run B).
+ica         Topographies of all ICA components with their ICLabel label (`ours` only).
             Implemented: all components, label and probability in each title.
-vs_authors  Agreement of our Run A decoding with the authors' pair-01 results.
+vs_authors  Agreement of our `authors` decoding with the authors' pair-01 results.
             TODO: load settings.AUTHORS_DERIV/pair-01_player-*_decoding.mat
             (scipy.io.loadmat, or mat73 for v7.3 files); per player and target,
             report correlation and maximum difference; also confirm which BDF
@@ -97,6 +97,11 @@ PLOTS = {
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("plot", choices=PLOTS)
-    parser.add_argument("--run", choices=["authors", "ours"], default="authors")
+    parser.add_argument(
+        "--run",
+        choices=["authors", "ours"],
+        default="authors",
+        help="authors = the paper's settings; ours = authors + 0.1 Hz high-pass + ICA",
+    )
     args = parser.parse_args()
     PLOTS[args.plot](args.run)

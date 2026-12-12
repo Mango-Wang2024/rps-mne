@@ -2,7 +2,7 @@
 
 Input : settings.RAW_BDF (143 channels: '1-*' and '2-*' EEG + aux), settings.RAW_EVENTS
 Output: data/bids/sub-0101 (pair 01 player 1), data/bids/sub-0102 (player 2)
-Note  : --run is ignored here; both runs share the same BIDS data.
+Note  : run once; authors and ours share the same BIDS data.
 
 For each player: pick its 64 EEG channels, rename them to the standard BioSemi-64
 names (Fp1, AF7, ...), mark every Decision-screen onset as a 'trial' event, and
@@ -77,13 +77,12 @@ def convert_player(subject: str, prefix: str, rounds: pd.DataFrame) -> None:
     print(f"sub-{subject}: {len(raw.ch_names)} channels, {len(events)} trials -> {events_tsv.parent}")
 
 
-def main(run: str) -> None:
+def main() -> None:
     rounds = pd.read_csv(settings.RAW_EVENTS, sep="\t").sort_values("onset")
     for subject, info in settings.SUBJECTS.items():
         convert_player(subject, info["prefix"], rounds)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--run", choices=["authors", "ours"], default="authors")
-    main(parser.parse_args().run)
+    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
+    main()

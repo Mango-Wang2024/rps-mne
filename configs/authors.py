@@ -1,4 +1,4 @@
-"""MNE-BIDS-Pipeline config, Run A: copy the authors' preprocessing as closely as possible.
+"""MNE-BIDS-Pipeline config for `authors`: copy the authors' preprocessing as closely as possible.
 
 Authors (FieldTrip): average reference -> interpolate bad channels -> NO filter
 -> downsample to 256 Hz -> epoch -0.2..5 s around the Decision screen.

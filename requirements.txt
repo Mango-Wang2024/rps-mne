@@ -3,7 +3,7 @@ mne-bids>=0.15
 mne-bids-pipeline>=1.10
 mne-icalabel>=0.7
 onnxruntime          # runtime needed by mne-icalabel
-python-picard        # ICA algorithm used in Run B
+python-picard        # ICA algorithm used by the ours settings
 scikit-learn>=1.4
 numpy
 scipy

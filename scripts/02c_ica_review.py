@@ -1,4 +1,4 @@
-"""Step 02c - Review the ICA/ICLabel decisions made by the pipeline (Run B only).
+"""Step 02c - Review the ICA/ICLabel decisions made by the pipeline (`ours` only).
 
 Input : data/derivatives/mne-bids-pipeline-ours/sub-*/eeg/*_ica.fif and the
         pipeline's components.tsv (ICLabel label + probability per component)
@@ -25,5 +25,10 @@ def main(run: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--run", choices=["authors", "ours"], default="authors")
+    parser.add_argument(
+        "--run",
+        choices=["authors", "ours"],
+        default="authors",
+        help="authors = the paper's settings; ours = authors + 0.1 Hz high-pass + ICA",
+    )
     main(parser.parse_args().run)

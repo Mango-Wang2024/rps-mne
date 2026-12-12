@@ -1,12 +1,15 @@
-"""Step 06 - Plot decoding time courses over 0-5 s, 4 panels (as in Figure 2 of the paper).
+"""Step 05 - Plot decoding time courses over 0-5 s, 4 panels (as in Figure 2 of the paper).
 
-Input : results/<run>/decoding/, results/<run>/stats/
+Input : results/<run>/decoding/
 Output: results/<run>/figures/figure2.png
 
 Steps (TODO):
   1. Plot one line per player across Decision (0-2 s), Response (2-4 s), Feedback (4-5 s).
-  2. Chance level at 33.3 %; mark significant bins.
+  2. Dashed chance line at 33.3 %.
   3. Overlay the authors' curves from pair-01_player-*_decoding.mat for comparison.
+
+No statistics: the paper's group Bayes factors need all 62 participants,
+so we compare our curves with the authors' curves for the same pair instead.
 """
 
 import argparse
@@ -23,5 +26,10 @@ def main(run: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--run", choices=["authors", "ours"], default="authors")
+    parser.add_argument(
+        "--run",
+        choices=["authors", "ours"],
+        default="authors",
+        help="authors = the paper's settings; ours = authors + 0.1 Hz high-pass + ICA",
+    )
     main(parser.parse_args().run)

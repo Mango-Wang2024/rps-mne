@@ -71,7 +71,7 @@ PHASES = {
     "feedback": {"crop": (3.8, 5.0), "onset": 4.0},
 }
 BASELINE = (-0.2, 0.0)
-BIN_WIDTH_S = 0.25  # Run B variant: 0.05
+BIN_WIDTH_S = 0.25  # variant: 0.05
 
 # Response codes in events.tsv (from events.json): 0 = no response.
 RESPONSES = {1: "rock", 2: "paper", 3: "scissors"}
