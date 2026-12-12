@@ -153,20 +153,41 @@ python scripts/05_plot_fig.py --run authors
 For `ours`, repeat from step 02a with `--run ours`, and run
 `python scripts/02c_ica_review.py` after 02b. Step 01 is run only once.
 
-### Checking the ICA (`ours` only)
-
-ICLabel decides automatically which ICA components are noise, and it can be wrong.
-`02c_ica_review.py` saves one plot per removed (or doubtful) component in
-`results/ours/ica_review/sub-XXXX/`, plus a table of all components.
-
-1. Look at the plots: map, activity over trials, spectrum.
-2. If you disagree with a decision, add a row to `configs/ica_decisions.tsv`, e.g.
-   `0101  4  remove  ring-shaped map, not brain-like` (separated by tabs).
-3. Run `python scripts/02c_ica_review.py` again. It applies your decisions and
-   re-runs only the ICA-removal step of the pipeline.
 Step 02b also saves the pipeline's HTML report per player in `results/<run>/reports/`
 (raw data, spectra, ICA, trials); open it in a browser.
 Quality-check plots: `python scripts/qc_plots.py <psd|butterfly|ica|vs_authors> --run authors`.
+
+### Manual checks (`ours` only)
+
+Two automatic decisions are checked by eye. Disagreements go into a small table in
+`configs/` (columns separated by tabs), and the script applies them when run again.
+
+**Bad channels.** `02a_bad_channels.py --run ours` saves a check plot per player in
+`results/ours/bad_channels/` (LOF score and spectrum of every channel).
+Corrections go into `configs/bad_channels_manual.tsv`:
+
+| Column | Meaning |
+|---|---|
+| `subject` | `0101` or `0102` |
+| `channel` | channel name, e.g. `T8` |
+| `decision` | `add` (LOF missed it, but it is bad) or `remove` (LOF flagged it, but it is fine) |
+| `reason` | what you saw, in a few words |
+
+Then run `02a_bad_channels.py --run ours` and `02b_run_pipeline.py --run ours` again.
+
+**ICA components.** `02c_ica_review.py` saves one plot per removed (or doubtful) component in
+`results/ours/ica_review/sub-XXXX/`, and a map of all components in `results/ours/qc/`.
+Corrections go into `configs/ica_decisions.tsv`:
+
+| Column | Meaning |
+|---|---|
+| `subject` | `0101` or `0102` |
+| `component` | component number, as in the plots (IC 4 → `4`) |
+| `decision` | `keep` (ICLabel removed it, but it is brain) or `remove` (ICLabel kept it, but it is noise) |
+| `reason` | what you saw, in a few words |
+
+Then run `02c_ica_review.py` again: it applies the decisions and re-runs only the
+ICA-removal step of the pipeline. An empty table means ICLabel's choices are kept.
 
 ## Reference
 

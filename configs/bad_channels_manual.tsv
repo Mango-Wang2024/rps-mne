@@ -1,11 +1,3 @@
-# Manual changes to the automatic (LOF) bad channels, `ours` only (used by scripts/02a_bad_channels.py).
-# One row per change. Columns are separated by a TAB.
-#   subject  : 0101 or 0102
-#   channel  : channel name, as in the plots (e.g. T8)
-#   decision : add (LOF missed it, but it is bad) or remove (LOF flagged it, but it is fine)
-#   reason   : what you saw, in a few words
-# Example (remove the leading "# " to use it):
-# 0102	T8	add	very noisy spectrum
 subject	channel	decision	reason
 0101	Fp1	remove	frontal: eye activity, not broken; ICA removes it
 0101	AF7	remove	frontal: eye activity, not broken; ICA removes it
