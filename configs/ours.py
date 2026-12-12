@@ -1,6 +1,6 @@
 """MNE-BIDS-Pipeline config, Run B: our changed preprocessing (differences marked "CHANGED").
 
-Ours: same as Run A, plus a 0.1 Hz high-pass, a 50 Hz notch, and ICA with
+Ours: same as Run A, plus a 0.1 Hz high-pass and ICA with
 ICLabel (the recording has no EOG channels, so components are labelled by ICLabel).
 
 Run:   python scripts/02b_run_pipeline.py --run ours
@@ -28,7 +28,7 @@ eeg_reference = "average"
 # ---- Filtering & resampling ---------------------------------------------------
 l_freq = 0.1  # CHANGED: remove slow drift
 h_freq = None
-notch_freq = 50.0  # CHANGED: line noise
+notch_freq = None
 raw_resample_sfreq = 256.0
 
 # ---- Artefacts ----------------------------------------------------------------

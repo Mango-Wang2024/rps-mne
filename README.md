@@ -92,7 +92,7 @@ results/             decoding results and figures (not tracked)
 | 2 | Bad channels | visual inspection, interpolated | LOF, threshold 1.5, interpolated | Reproducible, stated criterion |
 | 3 | Reference | average | same | |
 | 4 | High-pass | none | 0.1 Hz | Slow drift removal |
-| 5 | Line noise | none | 50 Hz notch | Line noise visible in raw data |
+| 5 | Line noise | none | same | |
 | 6 | Downsampling | 256 Hz | same | |
 | 7 | Artefacts | none | ICA + ICLabel, non-brain components with p > 0.8 removed | No EOG channels recorded |
 | 8 | Epochs | Decision / Response / Feedback, −200–0 ms baseline per phase | same | |

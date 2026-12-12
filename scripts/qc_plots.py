@@ -5,11 +5,11 @@ Output: results/<run>/qc/
 
 psd         Power spectra before vs after preprocessing (frequency-domain view).
             TODO: raw.compute_psd(fmax=120) on raw and cleaned data, one figure;
-            check that the 50 Hz peak and slow drift are removed.
+            check that slow drift is removed (50 Hz line noise is not filtered).
 butterfly   Phase averages (Decision/Response/Feedback), all 64 channels overlaid.
             TODO: evoked per phase from data/derivatives/phases-<run>/, raw vs cleaned.
 ica         Topographies of all ICA components with their ICLabel label (Run B).
-            TODO: ica.plot_components(), label and probability in each title.
+            Implemented: all components, label and probability in each title.
 vs_authors  Agreement of our Run A decoding with the authors' pair-01 results.
             TODO: load settings.AUTHORS_DERIV/pair-01_player-*_decoding.mat
             (scipy.io.loadmat, or mat73 for v7.3 files); per player and target,
