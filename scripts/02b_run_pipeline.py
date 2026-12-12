@@ -3,7 +3,7 @@
 Usage: python scripts/02b_run_pipeline.py --run authors|ours   (after 02a_bad_channels.py)
 First writes this run's bad channels (results/<run>/bad_channels.tsv) into the BIDS
 channels.tsv, then runs the pipeline with configs/<run>.py.
-The pipeline also writes an HTML report per subject; it is copied to results/<run>/reports/.
+The pipeline also writes an HTML report per subject in the derivatives folder.
 """
 
 import argparse
@@ -41,7 +41,6 @@ def main(run: str) -> None:
     cmd = [settings.pipeline_command(), "--config", str(config), "--steps", "init,preprocessing"]
     print(">", " ".join(cmd))
     subprocess.run(cmd, check=True, cwd=settings.REPO_ROOT)
-    settings.save_reports(run)
     if run == "ours":
         print("\nNext: python scripts/02c_ica_review.py (check the removed ICA components)")
 

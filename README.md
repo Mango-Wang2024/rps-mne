@@ -155,8 +155,6 @@ python scripts/05_plot_fig.py --run authors
 For `ours`, repeat from step 02a with `--run ours`, and run
 `python scripts/02c_ica_review.py` after 02b. Step 01 is run only once.
 
-Step 02b also saves the pipeline's HTML report per player in `results/<run>/reports/`
-(raw data, spectra, ICA, trials); open it in a browser.
 Quality-check plots (in `results/<run>/qc/`): `python scripts/qc_plots.py <psd|overlay|butterfly|ica|sources> --run ours --subject 0102`
 (spectrum before/after, processed vs unprocessed, butterfly with GFP, ICA maps, ICA source spectra; `--subject` is optional).
 

@@ -147,7 +147,6 @@ def main(plot: bool) -> None:
         cmd = [settings.pipeline_command(), "--config", str(config), "--steps", APPLY_STEPS]
         print("\nDecisions changed, re-applying ICA:\n>", " ".join(cmd))
         subprocess.run(cmd, check=True, cwd=settings.REPO_ROOT)
-        settings.save_reports(RUN)
     else:
         print("\nNo changes to apply.")
 

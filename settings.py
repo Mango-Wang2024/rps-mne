@@ -54,17 +54,6 @@ def pipeline_command() -> str:
     sys.exit("mne_bids_pipeline not found. Activate the virtual environment and run: pip install -r requirements.txt")
 
 
-def save_reports(run: str) -> None:
-    """Copy the pipeline's HTML report of each subject to results/<run>/reports/ (tracked in git)."""
-    out = RESULTS / run / "reports"
-    out.mkdir(parents=True, exist_ok=True)
-    for subject in SUBJECTS:
-        report = pipeline_deriv(run) / f"sub-{subject}" / "eeg" / f"sub-{subject}_report.html"
-        if report.exists():
-            shutil.copy2(report, out / report.name)
-    print(f"Reports copied to {out}")
-
-
 def phases_deriv(run: str) -> Path:
     """Phase-split, binned epochs (output of script 03)."""
     return DERIV / f"phases-{run}"
