@@ -71,12 +71,12 @@
 <text class="ts" x="720" y="524" dominant-baseline="central">average reference, 256 Hz</text>
 <text class="ts diff" x="720" y="540" dominant-baseline="central">0.1 Hz high-pass, ICA</text>
 <g class="c-purple"><rect x="100" y="558" width="260" height="76" rx="8" stroke-width="0.5"/>
-<text class="th" x="230.0" y="578.0" text-anchor="middle" dominant-baseline="central">Clean trials</text>
+<text class="th" x="230.0" y="578.0" text-anchor="middle" dominant-baseline="central">Preprocessed trials</text>
 <text class="ts" x="230.0" y="597.0" text-anchor="middle" dominant-baseline="central">data/derivatives/</text>
 <text class="ts" x="230.0" y="615.0" text-anchor="middle" dominant-baseline="central">mne-bids-pipeline-authors/</text>
 </g>
 <g class="c-purple"><rect x="570" y="558" width="260" height="76" rx="8" stroke-width="0.5"/>
-<text class="th" x="700.0" y="578.0" text-anchor="middle" dominant-baseline="central">Clean trials</text>
+<text class="th" x="700.0" y="578.0" text-anchor="middle" dominant-baseline="central">Preprocessed trials</text>
 <text class="ts" x="700.0" y="597.0" text-anchor="middle" dominant-baseline="central">data/derivatives/</text>
 <text class="ts" x="700.0" y="615.0" text-anchor="middle" dominant-baseline="central">mne-bids-pipeline-ours/</text>
 </g>
