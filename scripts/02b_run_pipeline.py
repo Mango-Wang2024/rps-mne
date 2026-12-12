@@ -5,31 +5,21 @@ The pipeline also writes an HTML report per subject in the derivatives folder.
 """
 
 import argparse
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-
-
-def find_pipeline() -> str:
-    """Path of the mne_bids_pipeline command (also works on Windows)."""
-    found = shutil.which("mne_bids_pipeline")
-    if found:
-        return found
-    scripts_dir = Path(sys.executable).parent
-    for name in ("mne_bids_pipeline", "mne_bids_pipeline.exe"):
-        if (scripts_dir / name).exists():
-            return str(scripts_dir / name)
-    sys.exit("mne_bids_pipeline not found. Activate the virtual environment and run: pip install -r requirements.txt")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import settings  # noqa: E402
 
 
 def main(run: str) -> None:
-    config = REPO_ROOT / "configs" / f"{run}.py"
-    cmd = [find_pipeline(), "--config", str(config), "--steps", "init,preprocessing"]
+    config = settings.REPO_ROOT / "configs" / f"{run}.py"
+    cmd = [settings.pipeline_command(), "--config", str(config), "--steps", "init,preprocessing"]
     print(">", " ".join(cmd))
-    subprocess.run(cmd, check=True, cwd=REPO_ROOT)
+    subprocess.run(cmd, check=True, cwd=settings.REPO_ROOT)
+    if run == "ours":
+        print("\nNext: python scripts/02c_ica_review.py (check the removed ICA components)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+# Manual ICA decisions that overrule ICLabel (used by scripts/02c_ica_review.py, `ours` only).
+# One row per component you disagree with. Columns are separated by a TAB.
+#   subject   : 0101 or 0102
+#   component : component number, as in the plots (IC 4 -> 4)
+#   decision  : keep (ICLabel removed it, but it is brain) or remove (ICLabel kept it, but it is noise)
+#   reason    : what you saw, in a few words
+# Example (remove the leading "# " to use it):
+# 0101	4	remove	ring-shaped map, not brain-like
+subject	component	decision	reason

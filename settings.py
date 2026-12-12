@@ -4,6 +4,8 @@ Study values are taken from Moerel et al. (2025) and the authors' step2a_decodin
 """
 
 import os
+import shutil
+import sys
 from pathlib import Path
 
 # ---- Paths --------------------------------------------------------------------
@@ -38,6 +40,18 @@ RESULTS = REPO_ROOT / "results"
 def pipeline_deriv(run: str) -> Path:
     """Output folder of MNE-BIDS-Pipeline for run 'authors' or 'ours'."""
     return DERIV / f"mne-bids-pipeline-{run}"
+
+
+def pipeline_command() -> str:
+    """Path of the mne_bids_pipeline command (also works on Windows)."""
+    found = shutil.which("mne_bids_pipeline")
+    if found:
+        return found
+    scripts_dir = Path(sys.executable).parent
+    for name in ("mne_bids_pipeline", "mne_bids_pipeline.exe"):
+        if (scripts_dir / name).exists():
+            return str(scripts_dir / name)
+    sys.exit("mne_bids_pipeline not found. Activate the virtual environment and run: pip install -r requirements.txt")
 
 
 def phases_deriv(run: str) -> Path:

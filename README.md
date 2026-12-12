@@ -69,11 +69,12 @@ settings.py          paths and fixed study parameters
 configs/
   authors.py         MNE-BIDS-Pipeline settings: the authors' choices
   ours.py            MNE-BIDS-Pipeline settings: our changes (marked CHANGED)
+  ica_decisions.tsv  your manual ICA decisions that overrule ICLabel
 scripts/
   01_to_bids.py      split the hyperscanning recording into two players, write BIDS
   02a_bad_channels.py  mark bad channels
   02b_run_pipeline.py  MNE-BIDS-Pipeline: reference, filtering, resampling, ICA, epochs
-  02c_ica_review.py  review ICLabel component decisions (`ours` only)
+  02c_ica_review.py  check ICLabel's ICA decisions by eye (`ours` only)
   03_epochs.py       Decision / Response / Feedback epochs and time bins
   04_decoding.py     LDA with pseudo-trials for the four decoding targets
   05_plot_fig.py     decoding time courses, compared with the authors' curves
@@ -114,7 +115,19 @@ python scripts/05_plot_fig.py --run authors
 ```
 
 For `ours`, repeat from step 02a with `--run ours`, and run
-`02c_ica_review.py --run ours` after 02b. Step 01 is run only once.
+`python scripts/02c_ica_review.py` after 02b. Step 01 is run only once.
+
+### Checking the ICA (`ours` only)
+
+ICLabel decides automatically which ICA components are noise, and it can be wrong.
+`02c_ica_review.py` saves one plot per removed (or doubtful) component in
+`results/ours/ica_review/sub-XXXX/`, plus a table of all components.
+
+1. Look at the plots: map, activity over trials, spectrum.
+2. If you disagree with a decision, add a row to `configs/ica_decisions.tsv`, e.g.
+   `0101  4  remove  ring-shaped map, not brain-like` (separated by tabs).
+3. Run `python scripts/02c_ica_review.py` again. It applies your decisions and
+   re-runs only the ICA-removal step of the pipeline.
 Quality-check plots: `python scripts/qc_plots.py <psd|butterfly|ica|vs_authors> --run authors`.
 
 ## Reference
