@@ -56,16 +56,16 @@
 </g>
 <line x1="230" y1="448" x2="230" y2="556" class="arr" marker-end="url(#arrow)"/>
 <line x1="700" y1="448" x2="700" y2="556" class="arr" marker-end="url(#arrow)"/>
-<g class="c-amber"><rect x="140" y="454" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="168" y="464" text-anchor="middle" dominant-baseline="central">to do</text></g>
+<g class="c-green"><rect x="140" y="454" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="168" y="464" text-anchor="middle" dominant-baseline="central">done</text></g>
 <text class="th" x="250" y="464" dominant-baseline="central">Step 2a · 02a_bad_channels.py</text>
-<text class="ts" x="250" y="482" dominant-baseline="central">none (authors' list not public)</text>
+<text class="ts" x="250" y="482" dominant-baseline="central">T8 of player 2 (from authors' data)</text>
 <g class="c-green"><rect x="140" y="496" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="168" y="506" text-anchor="middle" dominant-baseline="central">done</text></g>
 <text class="th" x="250" y="506" dominant-baseline="central">Step 2b · 02b_run_pipeline.py</text>
 <text class="ts" x="250" y="524" dominant-baseline="central">average reference, 256 Hz</text>
 <text class="ts" x="250" y="540" dominant-baseline="central">no filter, no ICA</text>
-<g class="c-amber"><rect x="610" y="454" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="638" y="464" text-anchor="middle" dominant-baseline="central">to do</text></g>
+<g class="c-green"><rect x="610" y="454" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="638" y="464" text-anchor="middle" dominant-baseline="central">done</text></g>
 <text class="th" x="720" y="464" dominant-baseline="central">Step 2a · 02a_bad_channels.py</text>
-<text class="ts diff" x="720" y="482" dominant-baseline="central">LOF, threshold 1.5</text>
+<text class="ts diff" x="720" y="482" dominant-baseline="central">LOF 1.5, checked by eye</text>
 <g class="c-green"><rect x="610" y="496" width="56" height="20" rx="10" stroke-width="0.5"/><text class="ts" x="638" y="506" text-anchor="middle" dominant-baseline="central">done</text></g>
 <text class="th" x="720" y="506" dominant-baseline="central">Step 2b · 02b_run_pipeline.py</text>
 <text class="ts" x="720" y="524" dominant-baseline="central">average reference, 256 Hz</text>

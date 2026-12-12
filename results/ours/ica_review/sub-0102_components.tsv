@@ -1,0 +1,63 @@
+component	iclabel_label	iclabel_prob	iclabel_decision	final_decision	reason
+0	eye blink	0.99	remove	remove	
+1	brain	1.0	keep	keep	
+2	eye blink	1.0	remove	remove	
+3	brain	0.84	keep	keep	
+4	brain	0.95	keep	keep	
+5	brain	0.78	keep	keep	
+6	brain	0.87	keep	keep	
+7	brain	1.0	keep	keep	
+8	brain	1.0	keep	keep	
+9	brain	0.86	keep	keep	
+10	muscle artifact	0.99	remove	remove	
+11	brain	0.86	keep	keep	
+12	other	0.39	keep	keep	
+13	muscle artifact	0.94	remove	remove	
+14	muscle artifact	0.98	remove	remove	
+15	muscle artifact	0.9	remove	remove	
+16	muscle artifact	0.99	remove	remove	
+17	muscle artifact	0.93	remove	remove	
+18	other	0.35	keep	keep	
+19	muscle artifact	0.99	remove	remove	
+20	brain	0.9	keep	keep	
+21	other	0.38	keep	keep	
+22	eye blink	0.5	keep	keep	
+23	muscle artifact	0.55	keep	keep	
+24	muscle artifact	0.86	remove	remove	
+25	other	0.5	keep	keep	
+26	channel noise	0.57	keep	keep	
+27	brain	0.93	keep	keep	
+28	line noise	0.79	keep	keep	
+29	muscle artifact	0.77	keep	keep	
+30	eye blink	0.57	keep	keep	
+31	brain	0.77	keep	keep	
+32	other	0.69	keep	keep	
+33	brain	0.84	keep	keep	
+34	other	0.26	keep	keep	
+35	muscle artifact	0.52	keep	keep	
+36	brain	0.78	keep	keep	
+37	brain	0.47	keep	keep	
+38	line noise	0.36	keep	keep	
+39	channel noise	0.34	keep	keep	
+40	other	0.46	keep	keep	
+41	channel noise	0.56	keep	keep	
+42	muscle artifact	0.64	keep	keep	
+43	channel noise	0.45	keep	keep	
+44	brain	0.74	keep	keep	
+45	brain	0.72	keep	keep	
+46	other	0.62	keep	keep	
+47	other	0.61	keep	keep	
+48	other	0.35	keep	keep	
+49	brain	0.57	keep	keep	
+50	channel noise	0.47	keep	keep	
+51	channel noise	0.35	keep	keep	
+52	brain	0.42	keep	keep	
+53	channel noise	0.67	keep	keep	
+54	other	0.61	keep	keep	
+55	brain	0.6	keep	keep	
+56	brain	0.82	keep	keep	
+57	brain	0.54	keep	keep	
+58	line noise	0.65	keep	keep	
+59	other	0.57	keep	keep	
+60	channel noise	0.4	keep	keep	
+61	channel noise	0.63	keep	keep	

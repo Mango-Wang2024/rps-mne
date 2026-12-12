@@ -76,6 +76,7 @@ configs/
   authors.py         MNE-BIDS-Pipeline settings: the authors' choices
   ours.py            MNE-BIDS-Pipeline settings: our changes (marked CHANGED)
   ica_decisions.tsv  your manual ICA decisions that overrule ICLabel
+  bad_channels_manual.tsv  manual changes to the automatic bad channels (`ours`)
 scripts/
   01_to_bids.py      split the hyperscanning recording into two players, write BIDS
   02a_bad_channels.py  mark bad channels
@@ -101,7 +102,7 @@ already written is shown in the workflow diagram above.
 | # | Step | Script | `authors` | `ours` |
 |---|---|---|---|---|
 | 1 | Data | `01` | pair 01, 2 players | same |
-| 2 | Bad channels | `02a` | none (authors' list not public) | LOF, threshold 1.5, interpolated |
+| 2 | Bad channels | `02a` | T8 of player 2, interpolated | LOF, threshold 1.5, checked by eye, interpolated |
 | 3 | Reference | `02b` | average | same |
 | 4 | High-pass | `02b` | none | 0.1 Hz |
 | 5 | Line noise | `02b` | none | same |
@@ -117,6 +118,9 @@ already written is shown in the workflow diagram above.
 Why `ours` differs:
 
 - **Bad channels (2):** LOF gives a stated, repeatable criterion instead of visual inspection.
+  It also flagged frontal channels, but their spectra show eye activity, not broken channels,
+  so they were kept for ICA to clean (`configs/bad_channels_manual.tsv`). LOF found the same
+  broken channel as the authors: T8 of player 2.
 - **High-pass (4):** removes slow drift.
 - **ICA (7):** no EOG channels were recorded, so ICLabel labels the components.
 - **50 ms bins (10):** finer timing, but noisier; only 250 ms can be compared with the authors.
@@ -125,7 +129,8 @@ Why `ours` differs:
 
 Remaining differences between the `authors` run and the paper:
 
-- **Bad channels:** the authors' list (`participants.tsv`) is not public, so no channels are repaired.
+- **Bad channels:** the authors' list (`participants.tsv`) is not public. Comparing our data with
+  the authors' preprocessed data shows that they repaired only T8 of player 2, so we use that.
 - **Order of reference and repair:** bad channels are left out of the average reference and
   interpolated afterwards in `03_epochs.py` (MNE default). The authors interpolated before re-referencing.
   Both give the same result when there are no bad channels.

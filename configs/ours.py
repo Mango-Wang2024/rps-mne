@@ -22,7 +22,7 @@ eeg_template_montage = "biosemi64"
 
 # ---- Reference ----------------------------------------------------------------
 eeg_reference = "average"
-# Bad channels come from channels.tsv (written by 02a). The pipeline only MARKS
+# Bad channels come from channels.tsv (chosen by 02a, written there by 02b). The pipeline only MARKS
 # them; interpolation happens in script 03 (epochs.interpolate_bads()).
 
 # ---- Filtering & resampling ---------------------------------------------------
