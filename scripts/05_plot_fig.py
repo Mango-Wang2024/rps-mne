@@ -1,27 +1,80 @@
-"""Step 05 - Plot decoding time courses over 0-5 s, 4 panels (as in Figure 2 of the paper).
+"""Step 05 - Plot time-resolved decoding accuracy.
 
-Input : results/<run>/decoding/bin-<250|50>ms/
-Output: results/<run>/figures/figure2_bin-<250|50>ms.png
+Input: Decoding accuracy arrays from 04_decoding.py.
+Output: Four-panel figures for each pipeline and bin width.
 
-Steps (TODO):
-  1. Plot one line per player across Decision (0-2 s), Response (2-4 s), Feedback (4-5 s).
-  2. Dashed chance line at 33.3 %.
-  3. Overlay the authors' curves from pair-01_player-*_decoding.mat for comparison.
+Each panel represents one decoding target and shows
+the accuracy of both players across the three phases:
+Decision, Response and Feedback.
 
-No statistics: the paper's group Bayes factors need all 62 participants,
-so we compare our curves with the authors' curves for the same pair instead.
+The dashed horizontal line indicates chance level (33.33%).
+Vertical dotted lines indicate phase boundaries.
+
+All figures use the same axis limits for comparison.
+No statistical significance testing is performed.
+The authors-style pipeline represents our Python
+reproduction, not the original MATLAB results.
 """
-
 import argparse
 import sys
 from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import settings  # noqa: E402,F401
 
 
-def main(run: str) -> None:
-    raise NotImplementedError("TODO: see the steps in the docstring above")
+def main(run: str, bin_ms: int = 250) -> None:
+    input_dir = settings.RESULTS / run / "decoding" / f"bin-{bin_ms}ms"
+
+    output_dir = settings.RESULTS / run / "figures"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    fig, axes = plt.subplots(
+        2, 2, figsize=(12, 8), sharex=True, sharey=True
+    )
+
+    titles = {
+        "self": "Own current decision",
+        "other": "Opponent's current decision",
+        "self_prev": "Own previous decision",
+        "other_prev": "Opponent's previous decision"
+    }
+
+    for ax, target in zip(axes.flat, settings.DECODING_TARGETS):
+
+        for subject in settings.SUBJECTS:
+            path = input_dir / f"sub-{subject}_target-{target}_acc.npy"
+            accuracy = np.load(path)
+
+            times = np.arange(1, len(accuracy) + 1) * bin_ms / 1000
+
+            ax.plot(times, accuracy * 100, label=f"Player {subject[-1]}")
+
+        ax.axhline(100 / 3, color="gray", linestyle="--")
+        ax.axvline(2, color="gray", linestyle=":")
+        ax.axvline(4, color="gray", linestyle=":")
+
+        ax.set_title(titles[target])
+        ax.set_xlabel("Time (s)")
+        ax.set_ylabel("Accuracy (%)")
+        ax.set_xlim(0, 5)
+        ax.set_ylim(15, 60)
+        ax.legend()
+        ax.text(1, 58, "Decision", ha="center", fontsize=9)
+        ax.text(3, 58, "Response", ha="center", fontsize=9)
+        ax.text(4.5, 58, "Feedback", ha="center", fontsize=9)
+
+    pipeline_name = "Authors-style" if run == "authors" else "Our"
+    fig.suptitle(f"{pipeline_name} pipeline - {bin_ms} ms bins")    
+    fig.tight_layout()
+
+    path = output_dir / f"figure2_bin-{bin_ms}ms.png"
+    fig.savefig(path, dpi=300)
+
+    print(f"Figure saved to {path}")
+    plt.close(fig)
 
 
 if __name__ == "__main__":
@@ -32,4 +85,9 @@ if __name__ == "__main__":
         default="authors",
         help="authors = the paper's settings; ours = authors + 0.1 Hz high-pass + ICA",
     )
-    main(parser.parse_args().run)
+    parser.add_argument(
+        "--bin-ms", type=int, choices=[250, 50], default=250
+    )
+
+    args = parser.parse_args()
+    main(args.run, args.bin_ms)
