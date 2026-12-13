@@ -9,6 +9,7 @@ results/*
 !results/.gitkeep
 !results/authors/
 !results/ours/
+!results/comparison/
 results/**/*.fif
 results/**/*.h5
 __pycache__/

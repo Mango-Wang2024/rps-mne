@@ -154,6 +154,10 @@ python scripts/05_plot_fig.py --run authors
 
 For `ours`, repeat from step 02a with `--run ours`, and run
 `python scripts/02c_ica_review.py` after 02b. Step 01 is run only once.
+Steps 04 and 05 take `--bin-ms 250` (default) or `--bin-ms 50`.
+
+Comparison figure (authors 250 ms, ours 250 ms, ours 50 ms; in `results/comparison/`):
+`python scripts/05_plot_fig.py --compare`
 
 Quality-check plots (in `results/<run>/qc/`): `python scripts/qc_plots.py <psd|overlay|butterfly|ica|sources> --run ours --subject 0102`
 (spectrum before/after, processed vs unprocessed, butterfly with GFP, ICA maps, ICA source spectra; `--subject` is optional).
